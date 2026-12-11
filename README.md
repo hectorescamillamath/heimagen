@@ -6,6 +6,12 @@
 
 ---
 
+<p align="center"><a href="https://github.com/hectorescamillamath/heimagen/raw/main/descargas/HE-Imagen-0.1.zip"><b>⬇ Descargar HE Imagen 0.1 para Windows (.zip)</b></a></p>
+
+<p align="center">Gratis · Windows 10 u 11 · requiere Python 3.10 o superior · ver <a href="#1-instalación">instalación</a></p>
+
+---
+
 HE Imagen es un editor de imágenes propio, organizado como los editores de pago (Photoshop, Canva, Affinity). Trabaja con **capas**, **ajustes de color**, **texto**, **estilos 3D**, **quitar fondo con IA**, **luz 3D** y **fotos con movimiento 3D**. La inteligencia artificial funciona **en tu computador**: no sube tus fotos a internet y no necesita tarjeta NVIDIA.
 
 ![Interfaz de HE Imagen](imagenes/interfaz.png)
@@ -33,19 +39,27 @@ HE Imagen es un editor de imágenes propio, organizado como los editores de pago
 
 ## 1. Instalación
 
-**Requisitos:** Windows 10 u 11, Python 3.10 o superior, 8 GB de RAM y conexión a internet la primera vez.
+Estos pasos sirven para cualquier persona que quiera instalar HE Imagen en su propio computador.
 
-1. Abre la carpeta `C:\APPS CLAUDE\EditorImagen` y haz doble clic en **`instalar.bat`**. Este archivo:
-   - instala las librerías que usa el programa (PySide6, numpy, Pillow y onnxruntime);
-   - crea el acceso directo **HE Imagen** en el escritorio y en el menú Inicio.
-2. Abre el programa desde el ícono del escritorio.
+**Requisitos**
+- Windows 10 u 11.
+- **Python 3.10 o superior**: descárgalo de <https://www.python.org/downloads/> y, en el instalador, marca la casilla **«Add python.exe to PATH»**.
+- 8 GB de RAM recomendados para la inteligencia artificial.
+- **FFmpeg**, solo para exportar la foto animada en MP4 (lo instala `instalar.bat` si falta).
+- Conexión a internet durante la instalación.
 
-**Modelos de IA:** se descargan solos la primera vez que usas cada función, y el programa te pide permiso antes de hacerlo. Quedan guardados en la carpeta `modelos`.
+**Pasos**
+1. **Descarga** el archivo [HE-Imagen-0.1.zip](https://github.com/hectorescamillamath/heimagen/raw/main/descargas/HE-Imagen-0.1.zip).
+2. **Desbloquéalo** antes de descomprimirlo: clic derecho sobre el archivo → *Propiedades* → marca **«Desbloquear»** → *Aceptar*. Así Windows no bloqueará los archivos del programa.
+3. **Descomprímelo** en una carpeta fija, por ejemplo `C:\Programas` o `Documentos` (no lo dejes dentro del .zip). Queda la carpeta **`EditorImagen`**.
+4. Entra en esa carpeta y haz doble clic en **`instalar.bat`**. Este archivo instala las librerías que necesita el programa, revisa FFmpeg y crea el acceso directo **HE Imagen** en el escritorio y en el menú Inicio. Si Windows muestra «Windows protegió su PC», pulsa *Más información* → *Ejecutar de todas formas*.
+5. Abre el programa desde el ícono del escritorio.
 
-| Función | Tamaño de la descarga | Tiempo aproximado por imagen |
-|---|---|---|
-| Quitar fondo | ≈ 179 MB | 4–10 s |
-| Profundidad 3D (luz 3D y foto con movimiento) | ≈ 99 MB | 2–4 s |
+**Modelos de IA:** se descargan solos la primera vez que usas cada función (≈ 179 MB para quitar fondos y ≈ 99 MB para la profundidad 3D), y el programa pide permiso antes. Quedan en la carpeta `modelos` del programa.
+
+**Actualizar a una versión nueva:** descarga el .zip nuevo y descomprímelo **encima** de la carpeta anterior, reemplazando los archivos. Tus proyectos no se pierden, porque están guardados donde tú los dejaste. Luego vuelve a ejecutar `instalar.bat`.
+
+> Si en algún momento borras el acceso directo, vuelve a crearlo con `crear_acceso_directo.bat`. Si el programa no abre, ejecuta `iniciar.bat` para ver el mensaje de error.
 
 ## 2. La pantalla de trabajo
 
@@ -163,7 +177,7 @@ Convierte una foto fija en una animación corta con profundidad (efecto paralaje
 2. Elige el **movimiento** (círculo, lado a lado, arriba y abajo, acercar), la **intensidad**, el **punto fijo** (qué plano queda quieto: el fondo o el frente), la duración, la fluidez y el tamaño.
 3. Pulsa **▶ Vista previa** y, cuando te guste, **💾 Exportar…** en **MP4**, **GIF** o **WEBP** animado.
 
-El formato MP4 usa FFmpeg; HE Imagen lo encuentra en `C:\ffmpeg`, el mismo que usa HE Video. Si no está, solo aparecen GIF y WEBP.
+El formato MP4 usa FFmpeg, que instala `instalar.bat`; si ya tienes HE Video, se usa el mismo. Si no está, solo aparecen GIF y WEBP.
 
 > Consejo: el efecto se ve mejor en fotos con un sujeto claro delante y un fondo lejano. Una intensidad de 2–4 % suele verse natural.
 
@@ -223,11 +237,12 @@ También puedes elegir el **tamaño** (de 5 % a 400 %), el **color de fondo** pa
 | *Quitar fondo* borró parte de la persona | Mueve el control hacia *expandir* o recupera esa zona con ↺ Restaurar. |
 | La luz 3D no hace nada | Primero pulsa *Calcular profundidad* y verifica que *Activar luz 3D* esté marcado. |
 | Los ajustes van lentos | Con fotos muy grandes, reduce el tamaño en *Imagen → Tamaño de la imagen…*. |
-| No aparece MP4 en la foto animada | Instala FFmpeg en `C:\ffmpeg` (el instalador de HE Video lo hace) o exporta en GIF o WEBP. |
+| No aparece MP4 en la foto animada | Falta FFmpeg: vuelve a ejecutar `instalar.bat` (lo instala si falta) o exporta en GIF o WEBP. |
 
 ## 16. Historial de versiones
 
 ### 0.1 — 10 de diciembre de 2026
+- Paquete descargable para instalarlo en cualquier equipo con Windows; el instalador también instala FFmpeg si falta.
 - Primera versión: capas con opacidad y modos de fusión; herramientas mover, recortar, pincel, borrador, restaurar, texto, luz y mano.
 - Ajustes no destructivos y 7 filtros.
 - **Quitar fondo con IA** local (rápido y detallado, con afinado del borde).
